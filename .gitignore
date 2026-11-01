@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Models and local binaries (third-party, not redistributed)
+models/
+bin/
+*.onnx
+tokens.txt
+
+# Media inputs and outputs
+outputs/
+data/
+tmp/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.flac
+*.ogg
+*.aac
+
+# Secrets and credentials
+.env
+.env.*
+*.cookie
+*.cookies
+cookies.txt
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,5 @@
+# Exact runtime versions tested with Python 3.14.2 on Windows 11 x64.
+# For Python 3.9-3.13, use requirements.txt or adjust versions.
+numpy==2.5.4
+sherpa-onnx==2.0.1
+yt-dlp==2026.10.26
