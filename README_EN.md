@@ -36,12 +36,21 @@ The 24-second chunk is deliberate. SenseVoice is designed for short utterances, 
 
 ## Quick start
 
-Requirements: Python 3.9+ and ffmpeg. Model download needs access to Hugging Face (mirrors are supported).
+### Required packages by scenario
+
+| Scenario | Required packages | Install |
+| :--- | :--- | :--- |
+| **Local audio / video files** (`transcribe.py`) | Python `3.9+`, `numpy`, `sherpa-onnx`, `ffmpeg` | `pip install -r requirements.txt` + install `ffmpeg` |
+| **URL / Bilibili BV input** (`transcribe.py URL/BV`) | Above + `yt-dlp` (included in `requirements.txt`) | `pip install -r requirements.txt` |
+| **Local HTTP ASR gateway** (`gateway.py`) | Python `3.9+`, `numpy`, `sherpa-onnx` (`ffmpeg` or optional `soundfile`/`av` for non-WAV formats) | `pip install -r requirements.txt` |
+| **Mode 2 real-time mic dictation** (`realtime.py`) | Python `3.9+`, `numpy`, `sherpa-onnx` + **`sounddevice`** (`libportaudio2` on Linux) | `pip install -r requirements.txt` and `pip install sounddevice` |
+
+Model download needs access to Hugging Face (mirrors are supported).
 
 ### Windows
 
 ```powershell
-git clone https://github.com/whodr9726/sensevoice-fast-asr.git
+git clone https://github.com/Drwho9726/sensevoice-fast-asr.git
 cd sensevoice-fast-asr
 powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
 .venv\Scripts\python transcribe.py "D:\media\lecture.mp4"
@@ -56,7 +65,7 @@ winget install Gyan.FFmpeg
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/whodr9726/sensevoice-fast-asr.git
+git clone https://github.com/Drwho9726/sensevoice-fast-asr.git
 cd sensevoice-fast-asr
 bash scripts/setup.sh
 .venv/bin/python transcribe.py lecture.mp3
@@ -107,7 +116,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 
 Downloading means you accept the [FunASR Model Open Source License Agreement](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE). See [NOTICE.md](NOTICE.md).
 
-You can also download `model.int8.onnx` and `tokens.txt` from the [Releases](https://github.com/whodr9726/sensevoice-fast-asr/releases) page and place them in `models/sense-voice/`. Release model assets are under the FunASR Model License, **not** the MIT license of this repository.
+You can also download `model.int8.onnx` and `tokens.txt` from the [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) page and place them in `models/sense-voice/`. Release model assets are under the FunASR Model License, **not** the MIT license of this repository.
 
 ## Usage
 
@@ -190,6 +199,37 @@ JSON:
   ]
 }
 ```
+
+## Mode 2: Real-time streaming microphone dictation (`realtime.py`, CPU / 0 VRAM)
+
+Built for desktop plugins, IDEs, and terminal dictation (requires optional `pip install sounddevice`):
+
+- **`streaming` (Mode 2, default)**: Emits incremental partial transcripts every **~250 ms** (`partial`) and auto-commits phrases after natural pauses (~`1.2s` silence) or segment caps (`commit`), enabling live inline gray-text previews while speaking.
+- **`batch` (Mode 1)**: Zero CPU decode while speaking; decodes once on stop (`final`).
+
+```bash
+# Interactive terminal dictation (press Enter to start/stop)
+python realtime.py --mode streaming
+
+# JSON-Lines stdin/stdout resident worker protocol (sub-50ms toggle for desktop plugins)
+python realtime.py --stdio
+```
+
+## Resident local HTTP ASR gateway (`gateway.py`, v1.1.0+)
+
+`gateway.py` runs a zero-VRAM resident CPU HTTP server (`http://127.0.0.1:8095`, auto-fallback `8095..8099`, 50–150 ms short utterance decode) exposing `GET /health`, `GET /v1/models`, `POST /transcribe`, and OpenAI Whisper-compatible `POST /v1/audio/transcriptions`:
+
+```bash
+python gateway.py
+# Or reuse a shared model directory without copying weights:
+python gateway.py --model-dir "<SENSEVOICE_MODEL_DIR>" --port 8095
+```
+
+## Companion open-source ecosystem
+
+| Companion project | Integration | Combined effect |
+| :--- | :--- | :--- |
+| **[Drwho9726/opencode-local-addons](https://github.com/Drwho9726/opencode-local-addons)** | Share a single `model.int8.onnx` (~239 MB) weights folder, or point OpenCode's `sensevoice-mic` plugin directly to `realtime.py --stdio` | Adds a **0-VRAM, <50 ms toggle, ~250 ms live gray-text microphone** right inside **OpenCode Desktop's** composer without competing for local LLM GPU VRAM. See the [ASR Integration Guide](https://github.com/Drwho9726/opencode-local-addons/blob/main/docs/INTEGRATION_SENSEVOICE_ASR.md). |
 
 ## Performance
 

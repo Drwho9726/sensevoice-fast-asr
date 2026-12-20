@@ -44,6 +44,18 @@ pip install -r requirements.txt
 
 `requirements.txt` 使用最低版本约束，适合日常使用。
 
+### 实时流式麦克风依赖（使用 `realtime.py` 模式 2 时安装）
+
+```bash
+pip install sounddevice
+```
+
+Linux（Debian / Ubuntu）如遇 PortAudio 缺失，请先安装系统库：
+
+```bash
+sudo apt install libportaudio2
+```
+
 ### 开发依赖
 
 ```bash
@@ -134,7 +146,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 
 ### 方式 B：从 GitHub Release 下载
 
-在 [Releases](https://github.com/whodr9726/sensevoice-fast-asr/releases) 下载：
+在 [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) 下载：
 
 - `model.int8.onnx`
 - `tokens.txt`

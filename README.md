@@ -38,12 +38,21 @@
 
 ## 快速开始
 
-要求：Python 3.9+、ffmpeg。模型下载需要能访问 Hugging Face（国内可用镜像）。完整版本矩阵、ffmpeg 下载地址和精确依赖见 [docs/INSTALL.md](docs/INSTALL.md)。
+### 需要安装的套件（按使用场景）
+
+| 使用场景 | 必须安装的套件 | 安装方式 |
+| :--- | :--- | :--- |
+| **本地音视频转写** (`transcribe.py`) | Python `3.9+`、`numpy`、`sherpa-onnx`、`ffmpeg` | `pip install -r requirements.txt` + 安装 `ffmpeg` |
+| **B 站 / 网络视频直转** (`transcribe.py URL/BV`) | 同上 + `yt-dlp`（已包含在 `requirements.txt` 中） | `pip install -r requirements.txt` |
+| **本地 HTTP 网关** (`gateway.py`) | Python `3.9+`、`numpy`、`sherpa-onnx`（纯 WAV 零额外依赖；WebM/MP3 等需 `ffmpeg` 或可选 `soundfile`/`av`） | `pip install -r requirements.txt` |
+| **模式 2 实时麦克风流式听写** (`realtime.py`) | Python `3.9+`、`numpy`、`sherpa-onnx` + **`sounddevice`**（Linux 另需系统库 `libportaudio2`） | `pip install -r requirements.txt` 后再 `pip install sounddevice` |
+
+模型下载需要能访问 Hugging Face（国内可用镜像）。完整版本矩阵、ffmpeg 下载地址和精确依赖见 [docs/INSTALL.md](docs/INSTALL.md)。
 
 ### Windows
 
 ```powershell
-git clone https://github.com/whodr9726/sensevoice-fast-asr.git
+git clone https://github.com/Drwho9726/sensevoice-fast-asr.git
 cd sensevoice-fast-asr
 powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
 .venv\Scripts\python transcribe.py "D:\media\lecture.mp4"
@@ -58,7 +67,7 @@ winget install Gyan.FFmpeg
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/whodr9726/sensevoice-fast-asr.git
+git clone https://github.com/Drwho9726/sensevoice-fast-asr.git
 cd sensevoice-fast-asr
 bash scripts/setup.sh
 .venv/bin/python transcribe.py lecture.mp3
@@ -107,7 +116,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 
 下载即表示你同意 [FunASR Model Open Source License Agreement](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE)。详见 [NOTICE.md](NOTICE.md)。
 
-如果 GitHub Release 下载更快，也可以在 [Releases](https://github.com/whodr9726/sensevoice-fast-asr/releases) 手动下载 `model.int8.onnx` 和 `tokens.txt`，放进 `models/sense-voice/`。Release 中的模型资产按 FunASR Model License 分发，**不是**本仓库的 MIT 许可。
+如果 GitHub Release 下载更快，也可以在 [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) 手动下载 `model.int8.onnx` 和 `tokens.txt`，放进 `models/sense-voice/`。Release 中的模型资产按 FunASR Model License 分发，**不是**本仓库的 MIT 许可。
 
 完整的 ffmpeg 安装、模型 revision、文件大小和 SHA256 校验方法见 [docs/INSTALL.md](docs/INSTALL.md)。
 
@@ -192,6 +201,64 @@ JSON：
   ]
 }
 ```
+
+## 模式 2：实时流式麦克风转写（`realtime.py`，纯 CPU / 0 显存）
+
+面向桌面插件 / IDE / 终端实时听写场景，`realtime.py` 提供两种低延迟听写模式（需可选依赖 `pip install sounddevice`）：
+
+- **`streaming`（模式 2，默认）**：约 **250 ms** 刷新一次实时预览（`partial`），说话停顿约 `1.2s` 或达到分段上限自动断句提交（`commit`），适合在输入框内实现“边说边出灰色实时文字，停顿或停止后落字”的体验。
+- **`batch`（模式 1）**：录音期间不做增量解码（0 CPU 占用），停止后一次性极速转写返回 `final`。
+
+```bash
+# 交互式终端实时听写（按 Enter 开始/停止）
+python realtime.py --mode streaming
+
+# JSON-Lines stdin/stdout 常驻协议（供桌面插件低延迟调用，无 HTTP/代理开销）
+python realtime.py --stdio
+```
+
+---
+
+## 常驻本地 HTTP 网关（原有模式，供 WebUI / Whisper 接口调用）
+
+`gateway.py` 提供纯 CPU 常驻 HTTP 网关（模型常驻内存，首字/短语音转写通常在 **50–150 ms** 内完成，**0 显存占用**，且不引入额外第三方 pip 依赖）：
+
+```bash
+# 启动常驻网关（默认监听 http://127.0.0.1:8095，端口冲突时自动顺延至 8096..8099）
+python gateway.py
+
+# 若模型存放在共享目录，可用 --model-dir 或环境变量 SENSEVOICE_MODEL_DIR 指向，无需重复复制权重
+python gateway.py --model-dir "<SENSEVOICE_MODEL_DIR>" --port 8095
+```
+
+Windows PowerShell 快捷脚本：
+
+```powershell
+.\scripts\start_gateway.ps1
+.\scripts\stop_gateway.ps1
+```
+
+支持的接口：
+
+- `GET /health`：查看网关就绪状态、加载模型名、线程数与累计请求次数。
+- `GET /v1/models`：OpenAI 兼容模型列表（`sense-voice-small`）。
+- `POST /transcribe`：支持 `application/json`（`{"audio_base64": "...", "language": "auto"}`）、`multipart/form-data`（`file`）或原始音频二进制（`audio/wav`、`audio/webm` 等）。
+- `POST /v1/audio/transcriptions`：OpenAI Whisper 兼容接口（`multipart/form-data` 上传 `file`，可选 `language`、`response_format=json|text`）。
+
+示例调用：
+
+```bash
+curl -s http://127.0.0.1:8095/health
+curl -s -X POST http://127.0.0.1:8095/v1/audio/transcriptions -F "file=@voice.wav" -F "language=auto"
+```
+
+## 关联开源生态与组合效果
+
+本仓库不仅可独立做长音视频转写与本地 Whisper 网关，还可与以下开源项目无缝联动：
+
+| 关联项目 | 联动方式 | 组合效果 |
+| :--- | :--- | :--- |
+| **[Drwho9726/opencode-local-addons](https://github.com/Drwho9726/opencode-local-addons)** | 共享同一份 `model.int8.onnx`（~239 MB）权重目录，或直接将 OpenCode 的 `sensevoice-mic` 插件指向本仓库 `realtime.py --stdio` | 在 **OpenCode Desktop** 输入框右下角获得 **0 显存占用、<50ms 启停、~250ms 实时灰色预测文字 + 停顿自动成句** 的原生语音输入体验，完全不抢占本地大模型的 GPU 显存。详见 [ASR 联动手册](https://github.com/Drwho9726/opencode-local-addons/blob/main/docs/INTEGRATION_SENSEVOICE_ASR.md)。 |
 
 ## 性能参考
 

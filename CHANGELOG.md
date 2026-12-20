@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## v1.2.0 — 2026-12-19
+
+- Added `realtime.py` (Mode 2): real-time streaming & low-latency CPU microphone dictation engine (0 GPU VRAM).
+- Supports two dictation modes: `streaming` (Mode 2, ~250 ms incremental partial transcript updates + silence/length auto-commit for live inline gray-text previews) and `batch` (Mode 1, zero-CPU-while-speaking one-shot decode on stop).
+- Supports both interactive terminal dictation (`python realtime.py`) and JSON-Lines stdin/stdout resident worker protocol (`python realtime.py --stdio`) for desktop/IDE plugins with <50 ms toggle latency.
+- Added unit tests in `tests/test_realtime.py`.
+
+## v1.1.0 — 2026-12-17
+
+- Added `gateway.py`: resident local HTTP ASR gateway (`127.0.0.1:8095`, auto port fallback `8095..8099`, zero extra pip dependencies beyond `requirements.txt`, pure CPU / 0 GPU VRAM).
+- Supports `GET /health`, `GET /v1/models`, `POST /transcribe` (JSON base64 / multipart / raw audio), and OpenAI Whisper-compatible `POST /v1/audio/transcriptions`.
+- Added in-memory PCM WAV decoding & resampling (zero subprocess overhead), optional in-process `soundfile`/`PyAV` decoding for WebM/Opus/MP3/M4A, and automatic `ffmpeg` fallback.
+- Added `scripts/start_gateway.ps1`, `scripts/stop_gateway.ps1`, and unit tests in `tests/test_gateway.py`.
+
 ## v1.0.0 — 2026-11-01
 
 - Initial open-source release.

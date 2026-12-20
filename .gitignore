@@ -37,6 +37,11 @@ tmp/
 *.cookies
 cookies.txt
 
+# Local runtime gateway state & logs
+.asr_port
+gateway.local.json
+logs/
+
 # Editor / OS
 .idea/
 .vscode/
