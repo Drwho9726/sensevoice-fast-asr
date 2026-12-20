@@ -1,6 +1,6 @@
 # 第三方组件与许可说明
 
-本仓库只包含本项目自己的代码（MIT）。以下组件**不随仓库分发**，由用户自行安装或下载；使用时请遵守各自的许可证。
+本仓库只包含本项目自己的代码（[MIT + NO CLAUDE License / MITNC-1.0](LICENSE)）。以下组件**不随仓库分发**，由用户自行安装或下载；使用时请遵守各自的许可证。
 
 ## 运行依赖
 
@@ -23,7 +23,7 @@ SenseVoiceSmall 模型权重**不包含在本仓库中**，由 `scripts/download
   https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
 - SenseVoice 源代码：MIT License（代码许可与权重许可是分开的）
 
-GitHub Release 中的 `model.int8.onnx` / `tokens.txt` 是第三方 SenseVoiceSmall 权重，仍按 FunASR Model Open Source License Agreement 分发，**不属于**本仓库的 MIT 代码许可；分享或再分发时请保留出处、作者信息和模型名称。
+GitHub Release 中的 `model.int8.onnx` / `tokens.txt` 是第三方 SenseVoiceSmall 权重，仍按 FunASR Model Open Source License Agreement 分发，**不属于**本仓库的 MITNC-1.0 代码许可；分享或再分发时请保留出处、作者信息和模型名称。
 
 下载或使用权重即表示你同意上述模型许可。商业使用、再分发和署名要求以该协议及模型卡为准。
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Speed: 50–100× realtime](https://img.shields.io/badge/Speed-50--100%C3%97%20realtime-brightgreen)](#性能参考)
 [![Privacy: 100% local](https://img.shields.io/badge/Privacy-100%25%20local-success)](#隐私)
@@ -116,7 +116,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 
 下载即表示你同意 [FunASR Model Open Source License Agreement](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE)。详见 [NOTICE.md](NOTICE.md)。
 
-如果 GitHub Release 下载更快，也可以在 [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) 手动下载 `model.int8.onnx` 和 `tokens.txt`，放进 `models/sense-voice/`。Release 中的模型资产按 FunASR Model License 分发，**不是**本仓库的 MIT 许可。
+如果 GitHub Release 下载更快，也可以在 [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) 手动下载 `model.int8.onnx` 和 `tokens.txt`，放进 `models/sense-voice/`。Release 中的模型资产按 FunASR Model License 分发，**不是**本仓库的 MITNC-1.0 许可。
 
 完整的 ffmpeg 安装、模型 revision、文件大小和 SHA256 校验方法见 [docs/INSTALL.md](docs/INSTALL.md)。
 
@@ -298,7 +298,7 @@ ruff check .
 
 ## 第三方与许可
 
-本仓库代码使用 MIT License。第三方组件、模型权重和二进制均不打包进 git，各自许可见 [NOTICE.md](NOTICE.md)。仓库包含/排除的范围见 [docs/SCOPE.md](docs/SCOPE.md)。
+本仓库自有代码使用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）。第三方组件、模型权重和二进制均不打包进 git，各自许可见 [NOTICE.md](NOTICE.md)。仓库包含/排除的范围见 [docs/SCOPE.md](docs/SCOPE.md)。
 
 - sherpa-onnx：Apache-2.0
 - SenseVoiceSmall 权重：FunASR Model Open Source License Agreement（独立许可；仓库不打包，Release 资产单独标注）

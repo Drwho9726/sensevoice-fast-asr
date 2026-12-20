@@ -151,7 +151,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 - `model.int8.onnx`
 - `tokens.txt`
 - `SHA256SUMS`
-- `MODEL_LICENSE.txt`（模型许可，不是 MIT）
+- `MODEL_LICENSE.txt`（模型许可，不是 MITNC-1.0）
 - `MODEL_SOURCE.md`（出处 / 转换版本）
 
 把模型文件放到：
@@ -194,7 +194,7 @@ c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51 *model.int8.onn
 f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc *tokens.txt
 ```
 
-> 模型权重按 FunASR Model Open Source License Agreement v1.1 分发，不是本仓库的 MIT 许可。详见 [NOTICE.md](../NOTICE.md) 和 Release 里的 `MODEL_LICENSE.txt`。
+> 模型权重按 FunASR Model Open Source License Agreement v1.1 分发，不是本仓库的 MITNC-1.0 许可。详见 [NOTICE.md](../NOTICE.md) 和 Release 里的 `MODEL_LICENSE.txt`。
 
 ## 5. 快速验证
 

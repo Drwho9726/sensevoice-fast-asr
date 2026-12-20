@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Speed: 50–100× realtime](https://img.shields.io/badge/Speed-50--100%C3%97%20realtime-brightgreen)](#performance)
 [![Privacy: 100% local](https://img.shields.io/badge/Privacy-100%25%20local-success)](#privacy)
@@ -116,7 +116,7 @@ python scripts/download_models.py --proxy http://127.0.0.1:8080
 
 Downloading means you accept the [FunASR Model Open Source License Agreement](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE). See [NOTICE.md](NOTICE.md).
 
-You can also download `model.int8.onnx` and `tokens.txt` from the [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) page and place them in `models/sense-voice/`. Release model assets are under the FunASR Model License, **not** the MIT license of this repository.
+You can also download `model.int8.onnx` and `tokens.txt` from the [Releases](https://github.com/Drwho9726/sensevoice-fast-asr/releases) page and place them in `models/sense-voice/`. Release model assets are under the FunASR Model License, **not** the MITNC-1.0 license of this repository.
 
 ## Usage
 
@@ -269,7 +269,7 @@ ruff check .
 
 ## Third-party licenses
 
-The code in this repository is MIT-licensed. Third-party components, model weights and binaries are not bundled into git; see [NOTICE.md](NOTICE.md). Scope: [docs/SCOPE.md](docs/SCOPE.md) (Chinese).
+The first-party code in this repository is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`). Third-party components, model weights and binaries are not bundled into git; see [NOTICE.md](NOTICE.md). Scope: [docs/SCOPE.md](docs/SCOPE.md) (Chinese).
 
 - sherpa-onnx: Apache-2.0
 - SenseVoiceSmall weights: FunASR Model Open Source License Agreement (separate license; not bundled in git, release assets are marked separately)
